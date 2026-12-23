@@ -33,14 +33,17 @@
       line: 'Build an offer na mahirap tanggihan, gamit ang simple worksheet.',
       learn: ['Know what your customers really want', 'Choose and combine offers that fit your business', 'Check if the offer is still profitable, then test three versions'],
       parts: [[0, 'Why your offer matters'], [45, 'What customers really want'], [110, 'Choose the right offer'], [334, 'Offer combinations per industry'], [397, 'Is it still profitable?'], [448, 'Test three offers'], [515, 'Viral Offer Builder worksheet'], [559, 'Launch checklist']],
+      tpl: ['Offer Builder', 'Kwenta at Offer Test', 'Launch checklist'],
       drive: 'https://drive.google.com/file/d/1fz57dL9XDBRFKAP48dLdC5Cy7M94-9Fu/view' },
     { id: 'sales', type: 'file', src: 'video/from-seen-to-sold.mp4', dur: 776,
       title: 'From Seen to Sold', kind: 'Sales training, Module 2',
       line: 'Paano i-handle ang inquiries, from first reply to closing.',
       learn: ['Reply fast and welcome inquiries the right way', 'Sort your leads, follow up and build trust', 'Handle objections and track your sales'],
       parts: [[0, 'Seen, then what?'], [46, 'Fast response'], [108, 'Welcome message'], [167, 'Qualifying questions'], [242, 'Categorize your leads'], [314, 'Get the contact number'], [370, 'Build trust'], [412, 'Follow up'], [476, 'Handle objections'], [551, 'Genuine urgency'], [600, 'Track your leads']],
+      tpl: ['Chat Scripts', 'Lead Tracker', 'Weekly Sales Report', 'Daily sales checklist'],
       drive: 'https://drive.google.com/file/d/1XihO73Fbll2YwsFfah29ubWzf9JUamTR/view' }
   ];
+  var TPL = 'https://docs.google.com/document/d/14VdIVSnsiQYJzYIlmNQ3unJHZhSBlG48pUbLgeM3cxQ/';   /* Client Templates doc: + 'copy' = own copy, + 'edit' = view only */
   var COUNT = LESSONS.filter(function (l) { return !l.extra; });
   var OPEN = COUNT.filter(function (l) { return !l.soon; });
   COUNT.forEach(function (l, i) { l.n = i + 1; });
@@ -143,6 +146,7 @@
     if (!l.extra && !d) h += '<p class="hint">Auto-save ang puwesto mo sa video, at automatic ding magiging "Tapos na" pag umabot ka sa dulo.</p>';
     if (d) h += '<p class="hint">Puwede mo itong i-rewatch anytime, kahit ilang beses. Mananatiling "Tapos na" ito.</p>';
     if (l.learn) h += '<h2>What you\'ll learn</h2><ul class="learn">' + l.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (l.tpl) h += '<h2>Templates for this training</h2><p>' + esc(l.tpl.join(', ')) + '.</p><p class="tpl-lnk"><a href="' + TPL + 'copy" target="_blank" rel="noopener">Make my own copy</a><a href="' + TPL + 'edit" target="_blank" rel="noopener">Tingnan muna</a></p>';
     if (l.parts) {
       h += '<h2>Jump to a part</h2><ol class="parts">' + l.parts.map(function (p) {
         return '<li><button type="button" data-t="' + p[0] + '"><span>' + clock(p[0]) + '</span>' + esc(p[1]) + '</button></li>';
@@ -239,7 +243,7 @@
     document.head.appendChild(s);
   }
 
-  /* ---------- routing: #home, #trainings, #images, #help, #watch/<id> ---------- */
+  /* ---------- routing: #home, #trainings, #templates, #images, #help, #watch/<id> ---------- */
   var shown = null;
   function route(first) {
     var h = location.hash.slice(1), m = /^watch\/([\w-]+)$/.exec(h), l = m && by(m[1]);
