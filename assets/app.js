@@ -176,12 +176,14 @@
       b.onclick = function () { if (seek) { seek(+b.getAttribute('data-t')); $('player').scrollIntoView({ block: 'center' }); } };
     });
   }
+  function emit(n, d) { try { document.dispatchEvent(new CustomEvent('vugc:' + n, { detail: d || {} })); } catch (e) {} }   /* heard by motion.js */
   function say(s) { $('live').textContent = s; }
   function finish(l, byHand) {
     if (isDone(l)) return;
     put(l.id, { s: 'done', t: 0 }); drawInfo(l); drawSide(l);
     say(l.title + ', tapos na. ' + doneCount() + ' of ' + OPEN.length + '.');
-    if (byHand) { var a = document.querySelector('.act .btn'); if (a) a.focus(); }
+    if (byHand) { var a = document.querySelector('.act .btn'); if (a) a.focus({ preventScroll: true }); }
+    emit('done', { id: l.id, i: OPEN.indexOf(l), all: doneCount() === OPEN.length });
   }
 
   /* ---------- players ---------- */
@@ -258,10 +260,13 @@
   }
 
   /* ---------- routing: #home, #trainings, #templates, #images, #help, #watch/<id> ---------- */
-  var shown = null;
+  var shown = null, redraw = false;
+  function jump(f) { var s = document.documentElement.style; s.scrollBehavior = 'auto'; f(); s.scrollBehavior = ''; }
   function route(first) {
     var h = location.hash.slice(1), m = /^watch\/([\w-]+)$/.exec(h), l = m && by(m[1]);
     if (l && l.soon) l = null;
+    var stay = !l && shown === 'home' && !redraw;       /* a menu link on the home page: only scroll */
+    redraw = false; if (shown && !stay) emit('leave');
     if (stop) { var s = stop; stop = null; s(); }
     seek = null; $('player').innerHTML = '';
     if (l) {
@@ -270,20 +275,24 @@
       $('player').className = 'player' + (l.portrait ? ' tall' : '');
       drawInfo(l); drawSide(l);
       (l.type === 'yt' ? playYT : playFile)(l, $('player'));
-      window.scrollTo(0, 0);
+      jump(function () { window.scrollTo(0, 0); });
+      emit('watch');
       if (!first) $('info').querySelector('h1').focus({ preventScroll: true });
     } else {
       $('watch').hidden = true; $('home').hidden = false;
       document.title = 'Your Free Trainings | Viral UGC Promoter';
-      drawHome();
-      var t = !m && h && h !== 'home' && $(h);
-      if (t && $('home').contains(t)) t.scrollIntoView(); else if (shown) window.scrollTo(0, 0);
+      if (!stay) drawHome();
+      var t = !m && h && h !== 'home' && $(h), go = function () { if (t && $('home').contains(t)) t.scrollIntoView(); else if (shown) window.scrollTo(0, 0); };
+      if (stay) go(); else { jump(go); emit('home'); }
     }
     shown = l ? l.id : 'home';
   }
-  window.addEventListener('hashchange', function () { route(false); });
+  window.addEventListener('hashchange', function () {
+    var run = function () { route(false); };
+    if (window.vugcSwap && (shown !== 'home' || /^#watch\//.test(location.hash))) window.vugcSwap(run); else run();
+  });
   window.addEventListener('pagehide', function () { var v = document.querySelector('#player video'), l = by(shown); if (v && l) track(l, v.currentTime, v.duration); });
-  window.addEventListener('storage', function (e) { if (e.key === KEY) { try { st = JSON.parse(e.newValue) || { l: {} }; } catch (x) { return; } if (!st.l) st.l = {}; if (shown === 'home') drawHome(); } });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { try { st = JSON.parse(e.newValue) || { l: {} }; } catch (x) { return; } if (!st.l) st.l = {}; if (shown === 'home') { drawHome(); emit('home'); } } });
 
   var rb = $('reset'), rt;
   rb.onclick = function () {
@@ -293,7 +302,7 @@
     }
     clearTimeout(rt); rb.classList.remove('sure'); rb.textContent = 'Reset my progress';
     if (stop) { var s = stop; stop = null; s(); }
-    st = { l: {} }; save(); say('Progress reset.');
+    st = { l: {} }; save(); say('Progress reset.'); redraw = true;
     if (location.hash && location.hash !== '#home') location.hash = '#home'; else route(false);
   };
   if (!canSave) { $('savenote').textContent = 'Hindi makapag-save ng progress ang browser na ito. Buksan ang page sa Chrome o Safari para ma-track mo ang napanood mo.'; $('savenote').className = 'warn'; }

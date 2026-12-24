@@ -220,3 +220,7 @@ footer .wrap{display:grid;gap:12px}
   .mini .tx b{font-size:.97rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* hold the space until app.js fills it, so nothing jumps on a slow connection */
+#path:empty{min-height:1100px}
+#prog:empty{min-height:45px}
+#total:empty::before{content:"\00a0"}

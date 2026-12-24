@@ -20,7 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Manrope:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/motion.css?v=2">
+<script defer src="assets/motion.js?v=2"></script>
+<script defer src="assets/app.js?v=2"></script>
+<script>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&localStorage.getItem("vugc-calm")!=="1")document.documentElement.className="mo first"}catch(e){document.documentElement.className="mo first"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,12 +66,13 @@
   <!-- HOME -->
   <div id="home" class="view">
     <section class="hero">
+      <i class="rays" aria-hidden="true"></i>
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <h1 tabindex="-1">Your free trainings, <em>ka-negosyo.</em></h1>
+          <h1 tabindex="-1"><span class="w"><span style="--i:0">Your</span></span> <span class="w"><span style="--i:1">free</span></span> <span class="w"><span style="--i:2">trainings,</span></span> <em><span class="w"><span style="--i:3">ka-negosyo.</span></span></em></h1>
           <p class="lede">Salamat sa tiwala sa Viral UGC Promoter. Watch the trainings in order, at your own pace, and pick up where you left off.</p>
         </div>
-        <a class="stage" id="stage" href="#watch/welcome"></a>
+        <div class="stagebox"><a class="stage" id="stage" href="#watch/welcome"></a></div>
         <div class="hero-act">
           <a class="btn" id="cta" href="#watch/welcome">Watch the welcome video</a>
           <div class="prog" id="prog"></div>
@@ -89,12 +94,12 @@
         <p>Kasama ng offer at sales trainings. Make your own copy, then fill it out para sa business mo.</p>
       </div>
       <ul class="tpl">
-        <li><b>Offer Builder</b><small>Bago gumawa ng ad o promo</small></li>
-        <li><b>Kwenta at Offer Test</b><small>Bago magbigay ng discount o freebie</small></li>
-        <li><b>Chat Scripts</b><small>Araw-araw, sa pagsagot sa inquiries</small></li>
-        <li><b>Lead Tracker</b><small>Tuwing may bagong inquiry</small></li>
-        <li><b>Weekly Sales Report</b><small>Isang beses kada linggo</small></li>
-        <li><b>Checklists</b><small>Bago mag-launch, at araw-araw ng sales team</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.500 12.200V5A1.500 1.500 0 0 1 5 3.500h7.200L20.500 11.800a1.800 1.800 0 0 1 0 2.500l-6.200 6.200a1.800 1.800 0 0 1-2.500 0z"/><path pathLength="1" d="M8 8h.01" style="--n:4"/></svg><span><b>Offer Builder</b><small>Bago gumawa ng ad o promo</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 3h12a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 18 21H6a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 6 3z"/><path pathLength="1" d="M8.500 7.500h7" style="--n:2"/><path pathLength="1" d="M8.500 12h.01" style="--n:3"/><path pathLength="1" d="M12 12h.01" style="--n:4"/><path pathLength="1" d="M15.500 12h.01" style="--n:5"/><path pathLength="1" d="M8.500 16.500h.01" style="--n:6"/><path pathLength="1" d="M12 16.500h3.500" style="--n:7"/></svg><span><b>Kwenta at Offer Test</b><small>Bago magbigay ng discount o freebie</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4.500h16v11.500h-8.500l-4.500 4v-4H4z"/><g class="dots"><path pathLength="1" d="M8.500 10.250h.01" style="--n:0"/><path pathLength="1" d="M12 10.250h.01" style="--n:1"/><path pathLength="1" d="M15.500 10.250h.01" style="--n:2"/></g></svg><span><b>Chat Scripts</b><small>Araw-araw, sa pagsagot sa inquiries</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8 11a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"/><path pathLength="1" d="M2.500 19.500c0-3.200 2.400-5.300 5.500-5.300s5.500 2.100 5.500 5.300" style="--n:1"/><path pathLength="1" d="M16 6.500h5.500" style="--n:3"/><path pathLength="1" d="M16 11.500h5.500" style="--n:4"/><path pathLength="1" d="M17 16.500h4.500" style="--n:5"/></svg><span><b>Lead Tracker</b><small>Tuwing may bagong inquiry</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.500 20.500h17"/><path pathLength="1" d="M7 16.500v-3" stroke-width="3" style="--n:1"/><path pathLength="1" d="M12 16.500V9" stroke-width="3" style="--n:2"/><path pathLength="1" d="M17 16.500V4.500" stroke-width="3" style="--n:3"/></svg><span><b>Weekly Sales Report</b><small>Isang beses kada linggo</small></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3.500 6l1.700 1.700L8.500 4.300"/><path pathLength="1" d="M12 6h8.500" style="--n:1"/><path pathLength="1" d="M3.500 12.500l1.700 1.700 3.300-3.400" style="--n:2"/><path pathLength="1" d="M12 12.500h8.500" style="--n:3"/><path pathLength="1" d="M3.500 19l1.700 1.700 3.300-3.400" style="--n:4"/><path pathLength="1" d="M12 19h8.500" style="--n:5"/></svg><span><b>Checklists</b><small>Bago mag-launch, at araw-araw ng sales team</small></span></li>
       </ul>
       <div class="tpl-act">
         <a class="btn" href="https://docs.google.com/document/d/14VdIVSnsiQYJzYIlmNQ3unJHZhSBlG48pUbLgeM3cxQ/copy" target="_blank" rel="noopener">Make my own copy</a>
@@ -109,6 +114,7 @@
         <p>Ready-to-post images para sa page mo. Each image already has its caption, so copy, paste, then post. Kasama na ito sa files na sinend namin.</p>
       </div>
       <div class="split-act">
+        <div class="fan" aria-hidden="true"><i></i><i></i><i></i></div>
         <p><b>Wala pa sa'yo?</b> Message us and we'll send them.</p>
         <a class="btn ghost" href="https://m.me/ViralUgcPromoter" target="_blank" rel="noopener">Ask for my free images</a>
       </div>
@@ -132,6 +138,7 @@
     </section>
 
     <section class="offer">
+      <i class="rays" aria-hidden="true"></i>
       <div class="wrap offer-in">
         <div>
           <h2>Gusto mo bang kami na ang bahala?</h2>
@@ -141,7 +148,7 @@
           <li><b>Facebook and Instagram ads management</b><span>Kami ang magse-set up, magpapatakbo at magbabantay ng ads mo.</span></li>
           <li><b>Website and business systems</b><span>A professional website and system para organized ang inquiries mo.</span></li>
         </ul>
-        <a class="btn" href="https://m.me/ViralUgcPromoter" target="_blank" rel="noopener">Message us about client packages</a>
+        <div class="tapwrap"><svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500l15 8.300-6.600 1.900-3.300 6.300z"/></svg><a class="btn" href="https://m.me/ViralUgcPromoter" target="_blank" rel="noopener">Message us about client packages</a></div>
       </div>
     </section>
   </div>
@@ -166,11 +173,10 @@
   <div class="wrap">
     <p class="tag">Turn Clicks into Customers with Powerful Video Ads.</p>
     <p id="savenote">Naka-save ang progress mo sa browser at device na ito lang. Walang login, at hindi ito nakikita ng iba.</p>
-    <p class="foot-links"><a href="https://www.facebook.com/ViralUgcPromoter" target="_blank" rel="noopener">Facebook page</a><button type="button" id="reset">Reset my progress</button></p>
+    <p class="foot-links"><a href="https://www.facebook.com/ViralUgcPromoter" target="_blank" rel="noopener">Facebook page</a><button type="button" id="reset">Reset my progress</button><button type="button" id="calm"></button></p>
   </div>
 </footer>
 
 <div class="sr" id="live" aria-live="polite"></div>
-<script src="assets/app.js"></script>
 </body>
 </html>
