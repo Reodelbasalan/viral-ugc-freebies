@@ -62,7 +62,7 @@
 
   /* ---------- silent 6 s preview clips: assets/preview/<id>.mp4 ----------
      A training that is not in this list gets a slow zoom on its thumbnail instead. */
-  var CLIPS = ['welcome', 'ads-beginner', 'ads-advanced', 'offer', 'sales', 'ai', 'marketing'], hero = null;
+  var CLIPS = ['welcome', 'ads-beginner', 'ads-advanced', 'boosting', 'offer', 'sales', 'ai', 'marketing'], hero = null;
   function noClip(id) { return lean || CLIPS.indexOf(id) < 0; }
   function idOf(a) { return (/#watch\/([\w-]+)/.exec(a.getAttribute('href') || '') || [])[1]; }
   function clip(id) {
