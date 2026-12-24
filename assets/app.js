@@ -3,7 +3,8 @@
   'use strict';
 
   /* type: file = video hosted here, yt = YouTube player. Both save the position and mark the lesson done near the end.
-     drive = the "Open in Google Drive" backup link.
+     drive = the "Open in Google Drive" backup link (none: the backup link opens the video file itself).
+     file = [name, note, path] of a download that goes with the lesson.
      soon:true shows a training as "Coming soon" with no link and leaves it out of the progress count. */
   var LESSONS = [
     { id: 'welcome', extra: true, type: 'file', src: 'video/welcome.mp4', portrait: true, dur: 112,
@@ -41,7 +42,13 @@
       learn: ['Reply fast and welcome inquiries the right way', 'Sort your leads, follow up and build trust', 'Handle objections and track your sales'],
       parts: [[0, 'Seen, then what?'], [46, 'Fast response'], [108, 'Welcome message'], [167, 'Qualifying questions'], [242, 'Categorize your leads'], [314, 'Get the contact number'], [370, 'Build trust'], [412, 'Follow up'], [476, 'Handle objections'], [551, 'Genuine urgency'], [600, 'Track your leads']],
       tpl: ['Chat Scripts', 'Lead Tracker', 'Weekly Sales Report', 'Daily sales checklist'],
-      drive: 'https://drive.google.com/file/d/1XihO73Fbll2YwsFfah29ubWzf9JUamTR/view' }
+      drive: 'https://drive.google.com/file/d/1XihO73Fbll2YwsFfah29ubWzf9JUamTR/view' },
+    { id: 'ai', group: 'AI para sa negosyo', type: 'file', src: 'video/ai-for-business.mp4', dur: 357,
+      title: 'AI for Business Owners', kind: 'AI training, Beginner',
+      line: 'Gamitin ang AI para sa captions, video scripts, sales replies at business ideas. Hindi kailangang techie.',
+      learn: ['Paano gamitin ang AI app at mag-utos nang malinaw', 'Gumawa ng caption, video script at sales replies', 'Gawing business consultant ang AI, at ano ang dapat ingatan'],
+      parts: [[0, 'Intro'], [23, 'Ano ang AI?'], [35, 'Paano ito gamitin?'], [71, 'Mag-utos nang tama'], [119, 'Gumawa ng caption'], [158, 'Gumawa ng video script'], [211, 'Gumawa ng sales script'], [272, 'Gawing consultant ang AI'], [311, 'Tatlong paalala']],
+      file: ['AI Prompt Pack (PDF)', 'Limang utos na pwede mong kopyahin at punan. Gamitin ito habang nanonood.', 'files/ai-prompt-pack.pdf'] }
   ];
   var TPL = 'https://docs.google.com/document/d/14VdIVSnsiQYJzYIlmNQ3unJHZhSBlG48pUbLgeM3cxQ/';   /* Client Templates doc: + 'copy' = own copy, + 'edit' = view only */
   var COUNT = LESSONS.filter(function (l) { return !l.extra; });
@@ -147,13 +154,14 @@
     if (d) h += '<p class="hint">Puwede mo itong i-rewatch anytime, kahit ilang beses. Mananatiling "Tapos na" ito.</p>';
     if (l.learn) h += '<h2>What you\'ll learn</h2><ul class="learn">' + l.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     if (l.tpl) h += '<h2>Templates for this training</h2><p>' + esc(l.tpl.join(', ')) + '.</p><p class="tpl-lnk"><a href="' + TPL + 'copy" target="_blank" rel="noopener">Make my own copy</a><a href="' + TPL + 'edit" target="_blank" rel="noopener">Tingnan muna</a></p>';
+    if (l.file) h += '<h2>File for this training</h2><p>' + esc(l.file[0]) + '. ' + esc(l.file[1]) + '</p><p class="tpl-lnk"><a href="' + l.file[2] + '" target="_blank" rel="noopener">Open the PDF</a><a href="' + l.file[2] + '" download>Download</a></p>';
     if (l.parts) {
       h += '<h2>Jump to a part</h2><ol class="parts">' + l.parts.map(function (p) {
         return '<li><button type="button" data-t="' + p[0] + '"><span>' + clock(p[0]) + '</span>' + esc(p[1]) + '</button></li>';
       }).join('') + '</ol>';
     }
     if (l.credit) h += '<p class="small">Video by <a href="' + l.credit.url + '" target="_blank" rel="noopener">' + esc(l.credit.name) + '</a> on YouTube. ' + esc(l.note || '') + '</p>';
-    var out = l.type === 'yt' ? ['https://www.youtube.com/watch?v=' + l.yt, 'Open on YouTube'] : [l.drive, 'Open in Google Drive'];
+    var out = l.type === 'yt' ? ['https://www.youtube.com/watch?v=' + l.yt, 'Open on YouTube'] : l.drive ? [l.drive, 'Open in Google Drive'] : [l.src, 'Open the video file'];
     h += '<p class="small">Ayaw mag-play? <a href="' + out[0] + '" target="_blank" rel="noopener">' + out[1] + '</a></p>';
     $('info').innerHTML = h;
     if ($('mark')) $('mark').onclick = function () { finish(l, true); };
@@ -197,7 +205,7 @@
     stop = function () { v.pause(); track(l, v.currentTime, v.duration); v.removeAttribute('src'); v.load(); };
   }
   function fail(box, l) {
-    if (!box.querySelector('.err')) box.insertAdjacentHTML('beforeend', '<p class="err">Hindi ma-load ang video dito. <a href="' + (l.drive || '#') + '" target="_blank" rel="noopener">Open in Google Drive</a></p>');
+    if (!box.querySelector('.err')) box.insertAdjacentHTML('beforeend', '<p class="err">Hindi ma-load ang video dito. <a href="' + (l.drive || l.src) + '" target="_blank" rel="noopener">' + (l.drive ? 'Open in Google Drive' : 'Open the video file') + '</a></p>');
   }
 
   function frame(src, title) {
