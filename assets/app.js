@@ -48,7 +48,13 @@
       line: 'Gamitin ang AI para sa captions, video scripts, sales replies at business ideas. Hindi kailangang techie.',
       learn: ['Paano gamitin ang AI app at mag-utos nang malinaw', 'Gumawa ng caption, video script at sales replies', 'Gawing business consultant ang AI, at ano ang dapat ingatan'],
       parts: [[0, 'Intro'], [23, 'Ano ang AI?'], [35, 'Paano ito gamitin?'], [71, 'Mag-utos nang tama'], [119, 'Gumawa ng caption'], [158, 'Gumawa ng video script'], [211, 'Gumawa ng sales script'], [272, 'Gawing consultant ang AI'], [311, 'Tatlong paalala']],
-      file: ['AI Prompt Pack (PDF)', 'Limang utos na pwede mong kopyahin at punan. Gamitin ito habang nanonood.', 'files/ai-prompt-pack.pdf'] }
+      file: ['AI Prompt Pack (PDF)', 'Limang utos na pwede mong kopyahin at punan. Gamitin ito habang nanonood.', 'files/ai-prompt-pack.pdf'] },
+    { id: 'marketing', group: 'Marketing', type: 'file', src: 'video/marketing-foundations.mp4', dur: 299,
+      title: 'Marketing Foundations', kind: 'Marketing training, Beginner',
+      line: 'Anim na hakbang para mas mapansin at mas mabilhan ang negosyo mo.',
+      learn: ['Pumili ng isang customer at ibenta ang resulta', 'Magpakita ng patunay at gawing malinaw ang post', 'Sundan ang 3-2-1 plan at balikan ang dating customers'],
+      parts: [[0, 'Intro'], [24, 'Pumili ng isang customer'], [64, 'Ibenta ang resulta'], [96, 'Magpakita ng patunay'], [132, 'Gawing malinaw ang post'], [176, 'Sundan ang 3-2-1 plan'], [214, 'Balikan ang dating customers'], [244, 'Tatlong numero bawat linggo'], [270, 'Ano ang uunahin?']],
+      file: ['Marketing Foundations Workbook (PDF)', 'Sagutan ito habang nanonood. Sinasabi sa video kung aling page.', 'files/marketing-foundations-workbook.pdf'] }
   ];
   var TPL = 'https://docs.google.com/document/d/14VdIVSnsiQYJzYIlmNQ3unJHZhSBlG48pUbLgeM3cxQ/';   /* Client Templates doc: + 'copy' = own copy, + 'edit' = view only */
   var COUNT = LESSONS.filter(function (l) { return !l.extra; });
