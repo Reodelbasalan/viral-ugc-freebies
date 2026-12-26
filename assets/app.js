@@ -9,35 +9,35 @@
   var LESSONS = [
     { id: 'welcome', extra: true, type: 'file', src: 'video/welcome.mp4', portrait: true, dur: 112,
       title: 'Welcome and thank you', kind: 'Start here',
-      line: 'How to use all your freebies. Lahat ng trainings na nabanggit sa video, nandito na sa page na ito.',
+      line: 'Paano gamitin ang freebies mo. Lahat ng trainings na nabanggit sa video, nandito na sa page na ito.',
       drive: 'https://drive.google.com/file/d/1cml4X9BumYnN8A0UrkOvbjILPC3giJez/view' },
     { id: 'ads-beginner', group: 'Facebook ads and boosting', type: 'file', src: 'video/ads-beginner.mp4', dur: 1484,
       title: 'Your First Facebook Ad', kind: 'Ads training, Beginner',
-      line: 'Post your video the right way, then launch your first ad, step by step.',
+      line: 'Para sa first time mag-ads: paano i-post ang video mo at patakbuhin ang unang ad, step by step.',
       learn: ['Download your files and post them with the right flow', 'Set up the campaign, ad set and ad in Ads Manager', 'Add your payment method, publish, and avoid wasting budget'],
       parts: [[0, "What you'll learn"], [180, 'Download and post'], [348, 'Open Ads Manager'], [432, 'Campaign level'], [539, 'Ad set level'], [724, 'Ad level'], [876, 'Post IDs'], [1174, 'Payment and publish'], [1263, 'Smart budget'], [1361, 'Ongoing support']],
       drive: 'https://drive.google.com/file/d/1svpRHVIy6OAHdc7FVV2hwKYFQ-lWPueW/view' },
+    { id: 'boosting', type: 'file', src: 'video/how-to-boost.mp4', dur: 251,
+      title: 'How to Boost a Post', kind: 'Boosting tutorial, Beginner',
+      line: 'Mas simple kaysa sa full ad setup: i-boost ang isang post sa pitong hakbang.',
+      learn: ['Piliin ang tamang post at tamang goal', 'Pumili ng audience, budget at ilang araw', 'Basahin ang resulta at alamin kung ano ang aayusin'],
+      parts: [[0, 'Intro'], [20, 'Piliin ang tamang post'], [49, 'Buksan ang boost'], [72, 'Piliin ang goal'], [96, 'Piliin ang audience'], [126, 'Budget at ilang araw'], [155, 'I-check at i-publish'], [180, 'Basahin ang resulta'], [215, 'Iwasan ang tatlong ito']] },
     { id: 'ads-advanced', type: 'file', src: 'video/ads-advanced.mp4', dur: 2265,
       title: 'Campaign Blueprint', kind: 'Ads training, Advanced',
-      line: 'Test, find your winners, then scale, with one clear job per campaign.',
+      line: 'Para sa may tumatakbo nang ads: alin ang itutuloy, papatayin at dadagdagan ng budget. Baguhan pa? Tapusin muna ang Training 1 at 2.',
       learn: ['How to test creatives and pick a winner', 'When to scale, hold or turn off an ad', 'How to read weak results and what to fix first'],
       parts: [[0, 'Campaign blueprint'], [288, 'Testing options'], [574, 'Winners and scaling'], [905, 'Kill and hold rules'], [1162, 'Scale and refresh'], [1379, 'Diagnosis matrix'], [1589, 'Testing blueprints'], [1759, 'Scaling blueprints'], [1972, 'Recycle and retarget']],
       drive: 'https://drive.google.com/file/d/18MRigoSkp41hhpVGSYM-5PjMAbJDbkCG/view' },
-    { id: 'boosting', type: 'file', src: 'video/how-to-boost.mp4', dur: 251,
-      title: 'How to Boost a Post', kind: 'Boosting tutorial, Beginner',
-      line: 'Mas gusto mong mag-boost? Pitong hakbang, mula sa pagpili ng post hanggang sa resulta.',
-      learn: ['Piliin ang tamang post at tamang goal', 'Pumili ng audience, budget at ilang araw', 'Basahin ang resulta at alamin kung ano ang aayusin'],
-      parts: [[0, 'Intro'], [20, 'Piliin ang tamang post'], [49, 'Buksan ang boost'], [72, 'Piliin ang goal'], [96, 'Piliin ang audience'], [126, 'Budget at ilang araw'], [155, 'I-check at i-publish'], [180, 'Basahin ang resulta'], [215, 'Iwasan ang tatlong ito']] },
-    { id: 'offer', group: 'Offer and sales', type: 'file', src: 'video/cant-say-no-offer.mp4', dur: 627,
-      title: "The Can't-Say-No Offer", kind: 'Offer training, Module 1',
-      line: 'Build an offer na mahirap tanggihan, gamit ang simple worksheet.',
+    { id: 'offer', group: 'Offer and sales (Module 1 at 2)', type: 'file', src: 'video/cant-say-no-offer.mp4', dur: 627,
+      title: "The Can't-Say-No Offer", kind: 'Offer training',
+      line: 'Paano gumawa ng offer na mahirap tanggihan, gamit ang simpleng worksheet.',
       learn: ['Know what your customers really want', 'Choose and combine offers that fit your business', 'Check if the offer is still profitable, then test three versions'],
       parts: [[0, 'Why your offer matters'], [45, 'What customers really want'], [110, 'Choose the right offer'], [334, 'Offer combinations per industry'], [397, 'Is it still profitable?'], [448, 'Test three offers'], [515, 'Viral Offer Builder worksheet'], [559, 'Launch checklist']],
       tpl: ['Offer Builder', 'Kwenta at Offer Test', 'Launch checklist'],
       drive: 'https://drive.google.com/file/d/1fz57dL9XDBRFKAP48dLdC5Cy7M94-9Fu/view' },
     { id: 'sales', type: 'file', src: 'video/from-seen-to-sold.mp4', dur: 776,
-      title: 'From Seen to Sold', kind: 'Sales training, Module 2',
-      line: 'Paano i-handle ang inquiries, from first reply to closing.',
+      title: 'From Seen to Sold', kind: 'Sales training',
+      line: 'Paano sagutin ang nagme-message, mula first reply hanggang sa bumili.',
       learn: ['Reply fast and welcome inquiries the right way', 'Sort your leads, follow up and build trust', 'Handle objections and track your sales'],
       parts: [[0, 'Seen, then what?'], [46, 'Fast response'], [108, 'Welcome message'], [167, 'Qualifying questions'], [242, 'Categorize your leads'], [314, 'Get the contact number'], [370, 'Build trust'], [412, 'Follow up'], [476, 'Handle objections'], [551, 'Genuine urgency'], [600, 'Track your leads']],
       tpl: ['Chat Scripts', 'Lead Tracker', 'Weekly Sales Report', 'Daily sales checklist'],
@@ -149,16 +149,16 @@
     var r = rec(l.id), d = isDone(l), nx = after(l), h = '';
     h += '<p class="kind">' + (l.n ? 'Training ' + l.n + ' of ' + COUNT.length + ' · ' : '') + esc(l.kind) + ' · ' + clock(l.dur) + '</p><h1 tabindex="-1">' + esc(l.title) + '</h1><p class="lede">' + esc(l.line) + '</p>';
     h += '<div class="act">';
-    if (!l.extra) h += d ? '<span class="donebox">' + CHECK + 'Tapos na</span>' : '<button type="button" class="btn" id="mark">Tapos na</button>';
+    if (!l.extra) h += d ? '<span class="donebox">' + CHECK + 'Tapos na</span>' : '<button type="button" class="btn ghost" id="mark">Napanood ko na</button>';
     if (nx && (d || l.extra)) h += '<a class="btn" href="#watch/' + nx.id + '">' + (l.extra ? 'Start training ' : 'Next: training ') + nx.n + '</a>';
     else if (nx) h += '<a class="btn ghost" href="#watch/' + nx.id + '">Next training</a>';
     else if (d) h += '<a class="btn" href="#home">Back to all trainings</a>';
     if (d && !l.extra) h += '<button type="button" class="lnk" id="unmark">Hindi pa pala tapos</button>';
     h += '</div>';
-    if (!l.extra && !d) h += '<p class="hint">Auto-save ang puwesto mo sa video, at automatic ding magiging "Tapos na" pag umabot ka sa dulo.</p>';
+    if (!l.extra && !d) h += '<p class="hint">I-tap ang play sa video para magsimula. Naka-save kung saan ka huminto, at kusang magiging "Tapos na" pag umabot ka sa dulo.</p>';
     if (d) h += '<p class="hint">Puwede mo itong i-rewatch anytime, kahit ilang beses. Mananatiling "Tapos na" ito.</p>';
     if (l.learn) h += '<h2>What you\'ll learn</h2><ul class="learn">' + l.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-    if (l.tpl) h += '<h2>Templates for this training</h2><p>' + esc(l.tpl.join(', ')) + '.</p><p class="tpl-lnk"><a href="' + TPL + 'copy" target="_blank" rel="noopener">Make my own copy</a><a href="' + TPL + 'edit" target="_blank" rel="noopener">Tingnan muna</a></p>';
+    if (l.tpl) h += '<h2>Templates for this training</h2><p>' + esc(l.tpl.join(', ')) + '. Nasa iisang Google Doc ang mga ito.</p><p class="tpl-lnk"><a href="' + TPL + 'copy" target="_blank" rel="noopener">Kunin ang sarili kong copy</a><a href="' + TPL + 'edit" target="_blank" rel="noopener">Tingnan muna</a></p>';
     if (l.file) h += '<h2>File for this training</h2><p>' + esc(l.file[0]) + '. ' + esc(l.file[1]) + '</p><p class="tpl-lnk"><a href="' + l.file[2] + '" target="_blank" rel="noopener">Open the PDF</a><a href="' + l.file[2] + '" download>Download</a></p>';
     if (l.parts) {
       h += '<h2>Jump to a part</h2><ol class="parts">' + l.parts.map(function (p) {
