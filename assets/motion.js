@@ -45,8 +45,29 @@
     all('.tpl li').forEach(function (li, i) { arm(li, (i % 2) * 0.12); });
     all('.help a').forEach(function (a, i) { arm(a, i * 0.12); });
     all('.offer li').forEach(function (li, i) { arm(li, i * 0.15); });
-    all('.fan, .tapwrap').forEach(function (x) { arm(x); });
+    all('.fan, .tapwrap, .calc').forEach(function (x) { arm(x); });
+    calcLoop();
     all('.hero, .offer').forEach(function (x) { rest.observe(x); });
+  }
+
+  /* ---------- calculator: one question at a time, only while it is on screen; pointing at a key shows its question ---------- */
+  function calcLoop() {
+    var box = document.querySelector('.calc'), q = all('.qs b', box), k = all('.key', box), at = 0, timer = null, held = false, vis = false;
+    if (!box || q.length !== k.length) return;
+    k.forEach(function (x, i) { x.style.setProperty('--i', i); });
+    function show(i) {
+      if (i === at) return;
+      var n = q[i]; n.classList.add('next'); n.getBoundingClientRect(); n.classList.remove('next');   /* start below, then roll up */
+      q[at].classList.remove('on'); k[at].classList.remove('lit'); at = i; n.classList.add('on'); k[i].classList.add('lit');
+    }
+    function run() { clearInterval(timer); timer = vis && !held ? setInterval(function () { show((at + 1) % q.length); }, 2600) : null; }
+    k.forEach(function (x, i) {
+      if (canHover) x.addEventListener('mouseenter', function () { held = true; run(); show(i); });
+      x.addEventListener('focus', function () { held = true; run(); show(i); });
+      x.addEventListener('blur', function () { held = false; run(); });
+    });
+    box.addEventListener('mouseleave', function () { held = false; run(); });
+    new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; run(); }, { threshold: 0.3 }).observe(box);
   }
 
   /* ---------- progress bar grows from what it showed last time ---------- */

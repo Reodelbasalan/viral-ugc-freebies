@@ -119,6 +119,18 @@
 .mo .tpl .dots path{stroke-dasharray:none!important;animation:blink 1.5s ease-in-out calc(var(--n)*.18s) 6 backwards!important}
 @keyframes blink{0%,60%,100%{transform:none}30%{transform:translateY(-2.5px)}}
 
+/* ---------- business calculator: questions roll through the display, their key goes down ---------- */
+.mo .qs b{transition:transform .45s var(--out),opacity .3s,visibility 0s .45s;transform:translateY(-70%);opacity:0}
+.mo .qs b.next{transition:none;transform:translateY(70%)}
+.mo .qs b.on{transform:none;opacity:1;transition:transform .55s var(--out),opacity .35s,visibility 0s}
+.mo .key.lit{transform:translateY(3px);box-shadow:0 1px 0 #1A0A35,0 0 0 2px var(--gold)}
+.mo .key.lit:active{transform:translateY(4px)}
+.mo .calc.pre{opacity:0;transform:translateY(40px) rotate(2deg)}
+.mo .calc.go{animation:calc .9s var(--out) backwards}
+@keyframes calc{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+.mo .calc.go .key{animation:key .5s var(--back) calc(.25s + var(--i,0)*.06s) backwards}
+@keyframes key{from{opacity:0;transform:scale(.7)}}
+
 /* ---------- free images: post cards fan out ---------- */
 .fan{display:block;position:relative;height:132px;width:210px;margin:2px auto 0}
 .fan i{position:absolute;left:62px;top:8px;width:86px;height:116px;border-radius:10px;background:#F4EFFB;box-shadow:0 10px 24px rgba(8,1,18,.5);overflow:hidden;transform:translateX(var(--x)) rotate(var(--a))}
